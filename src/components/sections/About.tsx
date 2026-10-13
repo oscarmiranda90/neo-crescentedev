@@ -25,17 +25,17 @@ const mobileUsedIn: UsedIn[] = [
 const toolGroups: { key: string; icon: LucideIcon; skills: string[]; usedIn: UsedIn[] }[] = [
     {
         key: 'web', icon: Globe,
-        skills: ['React', 'Next.js', 'TypeScript', 'Astro', 'React Native / Expo', 'Three.js'],
+        skills: ['React', 'Next.js', 'TypeScript', 'Astro', 'React Native / Expo', 'Three.js', 'SEO & AEO Ready'],
         usedIn: [{ name: 'Invitta', href: 'https://invitta.app' }, { name: 'Barracuda Fencing', href: 'https://www.barracudafencing.com' }],
     },
     {
         key: 'backend', icon: Server,
-        skills: ['Node.js', 'Supabase', 'Firebase', 'Cloudflare Workers', 'Durable Objects', 'R2', 'WebSockets', 'REST APIs'],
+        skills: ['Node.js', 'Python', 'SQL', 'PostgreSQL', 'Supabase', 'Firebase', 'Cloudflare Workers', 'Durable Objects', 'R2', 'WebSockets', 'REST APIs'],
         usedIn: [{ name: 'Mythika', to: '/mythika' }, { name: 'RepSet', to: '/repset' }, { name: 'Invitta', href: 'https://invitta.app' }],
     },
     {
         key: 'ai', icon: Bot,
-        skills: ['OpenAI', 'Claude', 'Gemini', 'Hermes', 'MCP', 'Agent Harnesses', 'Multi-agent Systems', 'Tool Calling', 'ElevenLabs', 'Hyperframes'],
+        skills: ['OpenAI', 'Claude', 'Gemini', 'Hermes', 'MCP', 'Agent Harnesses', 'Multi-agent Systems', 'Tool Calling'],
         usedIn: [{ name: 'SupaFilm', to: '/supafilm' }, { name: 'RepSet', to: '/repset' }, { name: 'AI Content Factory', href: 'https://www.tiktok.com/@ultramare.dev' }],
     },
     {
@@ -45,8 +45,8 @@ const toolGroups: { key: string; icon: LucideIcon; skills: string[]; usedIn: Use
     },
     {
         key: 'design', icon: PenTool,
-        skills: ['Product Engineering', 'UX/UI', 'Figma', 'Design Systems', 'Branding', 'Packaging', 'Rive', 'Lottie'],
-        usedIn: [{ name: 'SupaFilm', to: '/supafilm' }, { name: 'Mythika', to: '/mythika' }, { name: 'RepSet', to: '/repset' }],
+        skills: ['Product Engineering', 'UX/UI', 'Figma', 'Design Systems', 'Branding', 'Packaging', 'Rive', 'Lottie', 'ElevenLabs', 'Hyperframes'],
+        usedIn: [{ name: 'SupaFilm', to: '/supafilm' }, { name: 'Mythika', to: '/mythika' }, { name: 'RepSet', to: '/repset' }, { name: 'AI Content Factory', href: 'https://www.tiktok.com/@ultramare.dev' }],
     },
 ]
 
