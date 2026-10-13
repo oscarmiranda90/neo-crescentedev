@@ -168,6 +168,11 @@
 .landing-hero__copy { position: relative; height: var(--stage-h); min-height: 520px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
 .landing-hero__copy-body { padding-block: 2rem 4.5rem; }
 .hero-title { font-size: clamp(3rem, 5.6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; animation: title-compose 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-rotator { display: grid; }
+.hero-rotator > span { grid-area: 1 / 1; transition: clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+.hero-rotator > span[data-active="false"] { clip-path: inset(0 0 100% 0); transform: translateY(-0.25em); visibility: hidden; transition-property: clip-path, transform, visibility; transition-duration: 700ms; }
+.hero-rotator > span[data-active="true"] { clip-path: inset(-0.2em -0.2em -0.3em -0.2em); transform: none; visibility: visible; }
+.is-reduced .hero-rotator > span { transition: none; }
 .hero-byline { margin-block: 1.75rem 1rem; }
 .hero-name { background: var(--main); color: var(--main-foreground); padding-inline: 0.2rem; box-decoration-break: clone; }
 .hero-actions { margin-top: 2rem; }
@@ -258,7 +263,7 @@
 /* Entrances wait until the bench is first seen (below the fold on phones). */
 .factory-scene:not([data-entered]) :is(.factory-phone, .factory-node) { animation-play-state: paused; }
 .hero-foot button { white-space: nowrap; flex-shrink: 0; }
-@keyframes title-compose { from { clip-path: inset(0 0 100% 0); transform: translateY(12px); } to { clip-path: inset(0); transform: translateY(0); } }
+@keyframes title-compose { from { clip-path: inset(0 0 100% 0); transform: translateY(12px); } to { clip-path: inset(-0.2em -0.2em -0.3em -0.2em); transform: translateY(0); } }
 @keyframes hud-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes numeral-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes node-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }

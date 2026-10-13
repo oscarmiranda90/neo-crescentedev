@@ -75,7 +75,7 @@ export const projects: Project[] = [
         image: 'https://placehold.co/600x400/FDE047/000000?text=Invitta',
         liveUrl: 'https://invitta.app',
         featured: true,
-        tags: ['Next.js', 'TypeScript', 'Supabase', 'Web'],
+        tags: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'R2', 'Supabase', 'Web'],
     },
     {
         id: 2,

@@ -1,13 +1,28 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLandingMotion } from '@/hooks/useLandingMotion'
 import FactoryScene from '@/components/motion/FactoryScene'
 
+const TITLE_MS = 3600
+
 export default function Hero() {
     const { t } = useTranslation()
     const { paused, reduced, setPaused } = useLandingMotion()
-    const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduced || paused ? 'instant' : 'smooth' })
+    const titles = [t('hero.title'), t('hero.title_alt')]
+    const [titleIndex, setTitleIndex] = useState(0)
+
+    /** Alternate the two titles; holds on pause, reduced motion or a hidden tab. */
+    useEffect(() => {
+        if (paused || reduced) return
+        const id = window.setInterval(() => {
+            if (!document.hidden) setTitleIndex((i) => (i + 1) % 2)
+        }, TITLE_MS)
+        return () => window.clearInterval(id)
+    }, [paused, reduced])
+
+    const scrollTo =(id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduced || paused ? 'instant' : 'smooth' })
 
     return (
         <section className={`landing-hero ${reduced ? 'is-reduced' : ''} ${paused ? 'is-paused' : ''}`} aria-labelledby="hero-title">
@@ -15,7 +30,14 @@ export default function Hero() {
                 <div className="landing-hero__copy">
                     <div className="landing-hero__copy-body">
                         <h1 id="hero-title" className="hero-title font-bold">
-                            {t('hero.title')}<span className="text-main">.</span>
+                            <span className="sr-only">{titles.join(' / ')}</span>
+                            <span className="hero-rotator" aria-hidden="true">
+                                {titles.map((title, i) => (
+                                    <span key={title} data-active={i === titleIndex}>
+                                        {title}<span className="text-main">.</span>
+                                    </span>
+                                ))}
+                            </span>
                         </h1>
                         <p className="hero-byline text-lg font-semibold">
                             {t('hero.greeting')} <span className="hero-name">{t('hero.name')}.</span>

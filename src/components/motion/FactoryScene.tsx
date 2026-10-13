@@ -17,7 +17,7 @@ const NODES = [
     { id: 'ux', label: 'UX/UI', side: 'left', row: 0, depth: 0.6, chapters: [0, 1, 2, 3] },
     { id: 'flutter', label: 'Flutter', side: 'left', row: 1, depth: 1, chapters: [0, 1, 2] },
     { id: 'supabase', label: 'Supabase', side: 'left', row: 2, depth: 0.4, chapters: [1, 3] },
-    { id: 'cloudflare', label: 'Cloudflare', side: 'left', row: 3, depth: 0.8, chapters: [1] },
+    { id: 'cloudflare', label: 'Cloudflare', side: 'left', row: 3, depth: 0.8, chapters: [1, 3] },
     { id: 'ai', label: '', side: 'right', row: 0, depth: 0.9, chapters: [0, 2, 4] },
     { id: 'hermes', label: 'Hermes', side: 'right', row: 1, depth: 0.5, chapters: [4] },
     { id: 'mcp', label: 'MCP', side: 'right', row: 2, depth: 1, chapters: [4] },
