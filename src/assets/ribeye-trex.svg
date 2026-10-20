@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    T-Rex pet rig. Each top-level <g> is an animatable part, listed back to front.
+    Parts are drawn in their rest pose with no transforms; rotate/translate around the pivot.
+      tail       pivot 386,300  (tail base)
+      leg_back   pivot 190,350  (hip)
+      arm_back   pivot 172,298  (shoulder)
+      body       pivot 270,414  (ground center, for squash/breathe)
+      leg_front  pivot 332,330  (hip)
+      head       pivot 318,222  (neck)
+        jaw      pivot 270,168  (jaw hinge; +deg closes, -deg opens wider; ~0..+14 for talking)
+        eye      center 254,114 (eyelid drops for blink)
+      arm_front  pivot 286,272  (shoulder)
+    Shapes with a visible seam against another part use a fill-only path plus an open stroke path.
+  -->
+  <defs>
+    <clipPath id="tailClip">
+      <path d="M372,272 C398,254 422,214 430,168 C433,150 436,141 441,135 C448,150 455,182 460,216 C468,270 462,320 436,352 C418,372 396,384 376,388 Z"/>
+    </clipPath>
+    <clipPath id="bodyClip">
+      <path d="M232,170 L338,170 L336,200 C336,220 352,238 366,252 C374,261 379,268 382,276 C396,300 396,340 390,372 C382,404 340,414 290,414 C240,414 200,404 178,380 C160,360 154,320 158,290 C162,262 180,238 206,224 Z"/>
+    </clipPath>
+    <clipPath id="thighClip">
+      <path d="M300,298 C282,316 276,350 284,380 C290,398 304,410 322,416 L388,424 C392,400 394,370 392,340 C390,312 370,292 340,288 C324,288 310,292 300,298 Z"/>
+    </clipPath>
+    <clipPath id="backLegClip">
+      <path d="M190,318 C166,322 148,338 146,360 C145,382 156,398 176,406 L244,436 C252,424 246,416 236,410 C222,402 214,390 212,376 Z"/>
+    </clipPath>
+    <clipPath id="skullClip">
+      <path d="M72,146 C64,126 64,102 76,86 C88,68 106,58 130,53 C156,48 182,48 198,48 C204,36 214,30 224,30 C236,30 242,40 242,50 C250,41 260,37 272,36 C300,34 324,48 336,74 C346,98 348,130 344,160 C342,184 338,196 336,206 L300,232 L272,212 L266,166 C250,180 204,186 160,180 C120,174 92,162 72,146 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- TAIL -->
+  <g id="tail">
+    <path d="M372,272 C398,254 422,214 430,168 C433,150 436,141 441,135 C448,150 455,182 460,216 C468,270 462,320 436,352 C418,372 396,384 376,388 Z"
+          fill="#f2f1ec" stroke="#2a2a2a" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#tailClip)">
+      <path d="M446,170 C458,220 460,290 430,340 L470,360 L470,160 Z" fill="#e3e1da"/>
+      <path d="M444,214 L458,204 M440,236 L460,222 M434,258 L462,238 M426,280 L462,256 M416,300 L460,274 M404,318 L456,290 M392,334 L446,306 M380,348 L432,322"
+            stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- LEG BACK (far leg) -->
+  <g id="leg_back">
+    <path d="M190,318 C166,322 148,338 146,360 C145,382 156,398 176,406
+             C160,412 138,418 122,424 Q114,428 116,431 Q130,432 142,430
+             Q132,437 127,446 Q128,450 132,449 Q146,445 156,440
+             Q151,447 149,454 Q151,458 155,457
+             C180,456 220,452 242,446 C252,436 248,422 236,414
+             C222,404 214,392 212,376 C210,356 206,332 190,318 Z"
+          fill="#f2f1ec" stroke="#2a2a2a" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#backLegClip)">
+      <path d="M196,388 C206,410 222,424 246,434 L250,380 Z" fill="#e3e1da"/>
+      <path d="M190,400 L204,388 M196,412 L214,396 M206,422 L226,404 M220,430 L238,414" stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- ARM BACK (far arm) -->
+  <g id="arm_back">
+    <path d="M176,282 C162,284 148,286 136,290 Q120,293 112,301 Q118,305 126,304
+             Q119,311 118,320 Q124,321 131,315 Q131,324 134,332 Q140,329 144,319
+             C156,316 166,314 178,310 Z"
+          fill="#f2f1ec" stroke="#2a2a2a" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- BODY -->
+  <g id="body">
+    <path d="M232,170 L338,170 L336,200 C336,220 352,238 366,252 C374,261 379,268 382,276 C396,300 396,340 390,372 C382,404 340,414 290,414 C240,414 200,404 178,380 C160,360 154,320 158,290 C162,262 180,238 206,224 Z"
+          fill="#f2f1ec"/>
+    <g clip-path="url(#bodyClip)">
+      <!-- soft shading: under chin, along back, lower belly -->
+      <path d="M166,262 C200,284 252,292 300,264 C318,252 332,238 336,222 L300,214 C272,248 222,262 170,254 Z" fill="#e3e1da"/>
+      <path d="M318,170 C330,220 360,250 380,290 L400,290 L400,170 Z" fill="#e3e1da"/>
+      <path d="M180,370 C220,400 280,404 320,396 L320,420 L170,420 Z" fill="#e3e1da"/>
+      <path d="M196,270 L210,260 M216,280 L232,268 M238,286 L254,274 M260,288 L276,276 M282,286 L298,274 M304,280 L318,270
+               M332,226 L346,214 M342,242 L358,228 M354,256 L372,242 M366,272 L384,258
+               M196,388 L210,376 M214,398 L230,386 M236,404 L252,392 M258,408 L274,396"
+            stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </g>
+    <!-- outline (top edge is hidden under the head, so it is left open) -->
+    <path d="M336,200 C336,220 352,238 366,252 C374,261 379,268 382,276 C396,300 396,340 390,372 C382,404 340,414 290,414 C240,414 200,404 178,380 C160,360 154,320 158,290 C160,276 164,266 170,258"
+          fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- LEG FRONT (near leg) -->
+  <g id="leg_front">
+    <path d="M300,298 C282,316 276,350 284,380 C290,398 304,410 322,416
+             C302,420 280,428 264,436 Q256,441 259,444 Q272,445 284,442
+             Q276,449 272,457 Q273,462 278,460 Q290,456 300,450
+             Q296,458 296,465 Q299,469 303,467
+             C330,468 364,462 386,450 C394,440 392,430 388,424
+             C392,400 394,370 392,340 C390,312 370,292 340,288 C324,288 310,292 300,298 Z"
+          fill="#f2f1ec"/>
+    <g clip-path="url(#thighClip)">
+      <path d="M296,388 C320,410 360,414 392,400 L400,430 L290,430 Z" fill="#e3e1da"/>
+      <path d="M300,404 L318,390 M318,412 L340,394 M342,414 L364,396 M364,410 L386,392 M370,352 L388,338 M374,372 L392,358"
+            stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </g>
+    <path d="M300,298 C282,316 276,350 284,380 C290,398 304,410 322,416
+             C302,420 280,428 264,436 Q256,441 259,444 Q272,445 284,442
+             Q276,449 272,457 Q273,462 278,460 Q290,456 300,450
+             Q296,458 296,465 Q299,469 303,467
+             C330,468 364,462 386,450 C394,440 392,430 388,424 C392,404 394,384 392,368"
+          fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- HEAD -->
+  <g id="head">
+    <!-- mouth interior (behind jaw and skull) -->
+    <path id="mouth" d="M146,170 C180,178 214,180 250,174 C258,170 264,164 268,158 C270,184 252,210 222,226 C190,240 150,240 125,230 C116,226 108,220 104,214 C108,209 116,205 128,202 C142,198 152,190 152,176 Z" fill="#57514e"/>
+
+    <!-- JAW -->
+    <g id="jaw">
+      <!-- far edge of the open mouth; the gap in front of it is left transparent -->
+      <path id="far_lip" d="M152,180 C151,191 142,198 128,202 C116,205 108,209 104,214" fill="none" stroke="#2a2a2a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- tongue -->
+      <path d="M118,222 C128,204 162,196 194,202 C214,206 228,216 226,226 C192,240 146,238 118,222 Z"
+            fill="#b5b1aa" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M150,214 C166,208 186,208 202,214" fill="none" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+      <!-- bottom teeth -->
+      <path d="M112,218 Q116,206 121,198 Q126,208 130,222 Z M154,232 Q158,220 163,210 Q168,222 172,234 Z M198,230 Q203,218 209,206 Q213,218 216,228 Z M232,218 Q236,208 241,198 Q244,206 247,212 Z"
+            fill="#ffffff" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- lower jaw -->
+      <path d="M108,210 C130,232 180,238 222,226 C246,216 262,196 270,168 L292,192 L288,238 C262,254 236,264 196,264 C150,266 112,250 104,224 C102,216 104,210 108,210 Z"
+            fill="#f2f1ec"/>
+      <path d="M150,256 L160,246 M170,262 L182,250 M194,264 L206,252 M218,260 L230,248 M240,252 L252,240" stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+      <path d="M282,230 C262,250 236,262 196,264 C150,266 112,250 104,224 C102,214 106,208 110,210 C130,232 180,238 222,226 C246,216 262,196 268,170"
+            fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- upper teeth (bases tucked under the skull so only the points show) -->
+    <path d="M79,142 Q84,166 89,180 Q95,166 100,150 Z M107,156 Q113,176 119,189 Q124,177 129,163 Z M137,166 Q142,184 147,194 Q152,184 158,172 Z M171,174 Q176,190 181,198 Q186,190 191,176 Z M203,176 Q207,190 210,196 Q214,189 219,176 Z"
+          fill="#ffffff" stroke="#2a2a2a" stroke-width="2.5" stroke-linejoin="round"/>
+
+    <!-- SKULL (upper head) -->
+    <path d="M72,146 C64,126 64,102 76,86 C88,68 106,58 130,53 C156,48 182,48 198,48 C204,36 214,30 224,30 C236,30 242,40 242,50 C250,41 260,37 272,36 C300,34 324,48 336,74 C346,98 348,130 344,160 C342,184 338,196 336,206 L300,232 L272,212 L266,166 C250,180 204,186 160,180 C120,174 92,162 72,146 Z"
+          fill="#f2f1ec"/>
+    <g clip-path="url(#skullClip)">
+      <path d="M296,40 C320,70 330,120 326,160 C324,186 322,204 318,222 L350,222 L350,40 Z" fill="#e3e1da"/>
+      <path d="M318,110 L334,98 M316,130 L340,112 M312,150 L342,128 M306,170 L342,144 M302,190 L340,162 M300,210 L338,182"
+            stroke="#2a2a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+    </g>
+    <!-- skull outline: upper lip, snout, top of snout -->
+    <path d="M266,166 C250,180 204,186 160,180 C120,174 92,162 72,146 C64,126 64,102 76,86 C88,68 106,58 130,53 C156,48 182,48 198,48 C204,36 214,30 224,30 C236,30 242,40 243,53"
+          fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- cranium and back of the neck -->
+    <path d="M240,49 C250,41 260,37 272,36 C300,34 324,48 336,74 C346,98 346,130 342,160 C340,184 336,196 336,206"
+          fill="none" stroke="#2a2a2a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- smile corner -->
+    <path d="M262,172 C268,166 270,156 270,148 C270,143 273,140 276,141" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round"/>
+    <!-- nostrils -->
+    <ellipse cx="105" cy="95" rx="3.6" ry="8" transform="rotate(8 105 95)" fill="#2a2a2a"/>
+    <ellipse cx="141" cy="98" rx="8" ry="3.6" transform="rotate(-35 141 98)" fill="#2a2a2a"/>
+
+    <!-- EYE -->
+    <g id="eye">
+      <ellipse id="pupil" cx="254" cy="114" rx="9" ry="15" fill="#2a2a2a"/>
+      <circle id="highlight" cx="251" cy="106" r="3" fill="#ffffff"/>
+      <!-- eyelid: collapsed at rest along y=99; drop its bottom edge to ~130 to blink -->
+      <path id="eyelid" d="M244,99 C248,98 260,98 264,99 Z" fill="#f2f1ec"/>
+    </g>
+    <!-- brow -->
+    <path id="brow" d="M247,86 C256,76 278,72 288,96" fill="none" stroke="#2a2a2a" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ARM FRONT (near arm) -->
+  <g id="arm_front">
+    <path d="M272,264 C272,280 272,292 268,298 C256,296 240,294 228,298 Q216,301 213,309 Q221,311 228,310
+             Q220,318 220,328 Q227,327 234,320 Q235,329 239,336 Q246,330 248,322
+             C264,322 284,316 296,302 C304,292 304,280 300,266 Z"
+          fill="#f2f1ec"/>
+    <path d="M272,266 C272,280 272,292 268,298 C256,296 240,294 228,298 Q216,301 213,309 Q221,311 228,310
+             Q220,318 220,328 Q227,327 234,320 Q235,329 239,336 Q246,330 248,322
+             C264,322 284,316 296,302 C304,292 304,280 300,268"
+          fill="none" stroke="#2a2a2a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

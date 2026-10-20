@@ -1,9 +1,35 @@
 {
     "nav": {
+        "hackathons": "Hackatones",
         "about": "Sobre mí",
         "projects": "Proyectos",
         "blog": "Blog",
         "contact": "Contacto"
+    },
+    "hackathons": {
+        "heading": "Hackatones",
+        "intro": "Ideas que salen del código y llegan a la final.",
+        "country": "Por Venezuela",
+        "challenge": "Reto {{challenge}} · {{event}}",
+        "tagline": "Tu guardián financiero. Tus reglas, en cada decisión.",
+        "description": "Un agente de IA que lee facturas, contrasta datos y decide qué autorizar, frenar o consultar. Cada decisión tiene una explicación y un rastro auditable. Construido para el reto Blinka del hackatón 30X.",
+        "visit": "Conoce OLI",
+        "code": "Ver código",
+        "team": "Construido en equipo",
+        "mascot": "OLI, nuestra mascota de partículas, celebrando el logro del equipo",
+        "mascotCaption": "OLI tiene motivos para celebrar.",
+        "scope": "Demo con empresas y facturas ficticias. Las autorizaciones son simuladas; no se mueve dinero real.",
+        "heroLink": "OLI · {{result}} por Venezuela",
+        "results": {
+            "finalist": {
+                "title": "Finalistas",
+                "story": "De una idea a la final. Hecho en Venezuela, con orgullo."
+            },
+            "winner": {
+                "title": "Ganadores",
+                "story": "De una idea a ganar el reto Blinka. Hecho en Venezuela, con orgullo."
+            }
+        }
     },
     "hero": {
         "greeting": "Hola, soy",
@@ -25,6 +51,11 @@
             "rail": "Capítulos de la escena",
             "open": "Ver {{name}}",
             "chapters": [
+                {
+                    "kicker": "App de nutrición",
+                    "title": "Ribeye",
+                    "line": "Seguimiento nutricional con un T-Rex que cobra vida. Construida con Flutter."
+                },
                 {
                     "kicker": "App iOS",
                     "title": "SupaFilm",

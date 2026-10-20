@@ -1,31 +1,34 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Pause, Play } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import supafilm from '@/assets/supafilm-ui.webp'
 import mythika from '@/assets/mythika-ui.webp'
 import repset from '@/assets/repset-ui.webp'
 import invitta from '@/assets/invitta-ui.webp'
 import hermes from '@/assets/hermes-ui.webp'
 import ultramareLogo from '@/assets/ultramare-logo.webp'
+import ribeye from '@/assets/ribeye-screenshot.webp'
+import RibeyeHomePreview from '@/components/ribeye/RibeyeHomePreview'
 
-interface Props { paused: boolean; reduced: boolean; onToggle: () => void }
+interface Props { paused: boolean; reduced: boolean }
 interface Chapter { kicker: string; title: string; line: string; link?: string }
 
 /** Stack nodes wired into the device. `chapters` lists the builds each one really feeds (projects.ts + CV). */
 const NODES = [
-    { id: 'ux', label: 'UX/UI', side: 'left', row: 0, depth: 0.6, chapters: [0, 1, 2, 3] },
-    { id: 'flutter', label: 'Flutter', side: 'left', row: 1, depth: 1, chapters: [0, 1, 2] },
-    { id: 'supabase', label: 'Supabase', side: 'left', row: 2, depth: 0.4, chapters: [1, 3] },
-    { id: 'cloudflare', label: 'Cloudflare', side: 'left', row: 3, depth: 0.8, chapters: [1, 3] },
-    { id: 'ai', label: '', side: 'right', row: 0, depth: 0.9, chapters: [0, 2, 4] },
-    { id: 'hermes', label: 'Hermes', side: 'right', row: 1, depth: 0.5, chapters: [4] },
-    { id: 'mcp', label: 'MCP', side: 'right', row: 2, depth: 1, chapters: [4] },
-    { id: 'typescript', label: 'TypeScript', side: 'right', row: 3, depth: 0.7, chapters: [3] },
+    { id: 'ux', label: 'UX/UI', side: 'left', row: 0, depth: 0.6, chapters: [0, 1, 2, 3, 4] },
+    { id: 'flutter', label: 'Flutter', side: 'left', row: 1, depth: 1, chapters: [0, 1, 2, 3] },
+    { id: 'supabase', label: 'Supabase', side: 'left', row: 2, depth: 0.4, chapters: [0, 2, 4] },
+    { id: 'cloudflare', label: 'Cloudflare', side: 'left', row: 3, depth: 0.8, chapters: [2, 4] },
+    { id: 'ai', label: '', side: 'right', row: 0, depth: 0.9, chapters: [1, 3, 5] },
+    { id: 'hermes', label: 'Hermes', side: 'right', row: 1, depth: 0.5, chapters: [5] },
+    { id: 'mcp', label: 'MCP', side: 'right', row: 2, depth: 1, chapters: [5] },
+    { id: 'typescript', label: 'TypeScript', side: 'right', row: 3, depth: 0.7, chapters: [4] },
 ] as const
 
 /** Real UI captures composed to the iPhone 16 screen (status bar added, gaps outpainted with Codex imagegen). */
 const SCREENS = [
+    { src: ribeye, tone: '#ffffff', to: '/ribeye', external: false },
     { src: supafilm, tone: '#fffcf7', to: '/supafilm', external: false },
     { src: mythika, tone: '#25074f', to: '/mythika', external: false },
     { src: repset, tone: '#161614', to: '/repset', external: false },
@@ -33,8 +36,8 @@ const SCREENS = [
     { src: hermes, tone: '#09080d', to: 'https://www.tiktok.com/@ultramare.dev', external: true },
 ]
 /** Progress windows in which each next build is "compiled" onto the screen, and the resting point of each chapter. */
-const REVEALS: [number, number][] = [[0.07, 0.2], [0.29, 0.42], [0.52, 0.65], [0.75, 0.88]]
-const STOPS = [0, 0.25, 0.48, 0.71, 0.95]
+const STOPS = SCREENS.map((_, i) => i * 0.95 / (SCREENS.length - 1))
+const REVEALS: [number, number][] = STOPS.slice(1).map((stop, i) => [STOPS[i] + 0.05, stop - 0.01])
 /** The bench plays on its own: a build compiles, holds, then the next one starts. Scrolling is never captured. */
 const TRANSITION_MS = 1500
 const DWELL_MS = 4200
@@ -55,7 +58,7 @@ function resolveColor(ctx: CanvasRenderingContext2D, value: string, fallback: st
     return value && ctx.fillStyle !== fallback.toLowerCase() ? value : fallback
 }
 
-export default function FactoryScene({ paused, reduced, onToggle }: Props) {
+export default function FactoryScene({ paused, reduced }: Props) {
     const { t } = useTranslation()
     const chapters = t('hero.factory.chapters', { returnObjects: true }) as Chapter[]
     const [chapter, setChapter] = useState(0)
@@ -321,7 +324,7 @@ export default function FactoryScene({ paused, reduced, onToggle }: Props) {
                     <p className="factory-hud__line">{current.line}</p>
                 </div>
 
-                <div ref={sceneRef} className="factory-scene">
+                <div ref={sceneRef} className="factory-scene" style={{ '--r-last': `var(--r${SCREENS.length - 1})` } as CSSProperties}>
                     <span className="factory-numeral" key={`n${chapter}`} aria-hidden="true">{pad(chapter + 1)}</span>
                     <canvas ref={canvasRef} className="factory-cables" aria-hidden="true" />
                     {NODES.map((node, i) => (
@@ -344,8 +347,9 @@ export default function FactoryScene({ paused, reduced, onToggle }: Props) {
                                 {SCREENS.map((item, i) => (
                                     <div key={item.src} className="factory-layer" aria-hidden="true"
                                         style={{ background: item.tone, clipPath: `inset(0 0 calc((1 - var(--r${i})) * 100%) 0)` }}>
-                                        <img src={item.src} alt="" width={600} height={1301} decoding="async"
-                                            loading={i === 0 ? 'eager' : 'lazy'} />
+                                        {i === 0 ? <RibeyeHomePreview paused={paused} reduced={reduced} active={chapter === 0} /> : (
+                                            <img src={item.src} alt="" width={600} height={1301} decoding="async" loading="lazy" />
+                                        )}
                                     </div>
                                 ))}
                                 <span className="factory-island" aria-hidden="true" />
@@ -376,12 +380,6 @@ export default function FactoryScene({ paused, reduced, onToggle }: Props) {
                             className={`factory-open ${current.link ? 'factory-open--cta' : ''}`}>{openLabel}</a>
                     ) : (
                         <Link to={screen.to} className="factory-open">{openLabel}</Link>
-                    )}
-                    {!reduced && (
-                        <button type="button" className="scene-motion-toggle" onClick={onToggle}
-                            aria-label={t(paused ? 'hero.motion_play' : 'hero.motion_pause')} aria-pressed={paused}>
-                            {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-                        </button>
                     )}
                 </div>
             </div>

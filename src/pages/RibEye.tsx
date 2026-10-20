@@ -2,17 +2,22 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { 
   Camera, 
-  Users, 
   GraduationCap, 
   ShoppingCart, 
   Brain, 
   Sparkles,
   ChevronDown,
-  ArrowLeft
+  ArrowLeft,
+  Pause,
+  Play
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import ribeyeIcon from "@/assets/ribeye-icon.webp";
-import ribeyeScreenshot from "@/assets/ribeye-screenshot.webp";
+import ribeyeScreenshot from "@/assets/ribeye/home-light.webp";
+import TRexMascot from "@/components/ribeye/TRexMascot";
+import RibeyeScreens from "@/components/ribeye/RibeyeScreens";
+import { useLandingMotion } from "@/hooks/useLandingMotion";
+import "./RibEye.css";
 import {
   Accordion,
   AccordionContent,
@@ -21,26 +26,30 @@ import {
 } from "@/components/ui/accordion";
 
 const RibEye = () => {
+  const { paused, reduced, setPaused } = useLandingMotion();
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="ribeye-page min-h-screen bg-black text-white">
       {/* Navbar */}
       <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Link to="/#projects">
-              <Button variant="ghost" size="sm">
+              <Button asChild variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:border-white/20">
+                <Link to="/#projects">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
+                </Link>
               </Button>
-            </Link>
             <div className="flex items-center gap-2 ml-4">
               <img src={ribeyeIcon} alt="RibEye Icon" width={32} height={32} className="w-8 h-8 rounded-lg" />
               <span className="text-xl font-bold">RibEye</span>
             </div>
           </div>
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-6">
             <a href="#features" className="text-white/60 hover:text-white transition-colors">
               Features
+            </a>
+            <a href="#screens" className="text-white/60 hover:text-white transition-colors">
+              Screens
             </a>
             <a href="#how-it-works" className="text-white/60 hover:text-white transition-colors">
               How It Works
@@ -65,17 +74,17 @@ const RibEye = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 animate-fade-in-up">
               <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-                Track your carnivore journey with a T-Rex by your side.
+                Track your carnivore journey with a <span className="whitespace-nowrap">T-Rex</span> by your side.
               </h1>
               <p className="text-xl text-white/70">
-                RibEye turns your carnivore diet into a game of streaks, mood tracking, and progress - without the hassle of calorie counting.
+                RibEye brings meal logging, daily habits, and your T-Rex together. Track nutrition, check in with yourself, and build your carnivore streak.
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <div className="w-2 h-2 rounded-full bg-white"></div>
                   </div>
-                  <span>Daily carnivore purity score with a simple circular meter.</span>
+                  <span>Your daily nutrition, meals, and carnivore streak in one place.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -96,24 +105,47 @@ const RibEye = () => {
                     DOWNLOAD NOW!
                   </Button>
                 </a>
+                <a href="#screens" className="inline-flex items-center justify-center gap-2 min-h-12 px-4 text-white/80 hover:text-white underline underline-offset-4">
+                  Explore the app <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
             <div className="relative">
               <img 
                 src={ribeyeScreenshot} 
-                alt="RibEye App Screenshot" 
-                loading="lazy"
-                width={885}
-                height={1920}
-                className="max-w-sm mx-auto rounded-3xl border border-white/20 shadow-2xl"
+                alt="RibEye Today screen with the new T-Rex companion, feeding controls, daily nutrition, and meal logging"
+                fetchPriority="high"
+                width={600}
+                height={1304}
+                className="ribeye-hero-screen"
               />
             </div>
           </div>
         </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
           <ChevronDown className="w-6 h-6 text-white/40" />
         </div>
       </section>
+
+      <section className="ribeye-companion py-20" aria-labelledby="ribeye-companion-title">
+        <div className="container mx-auto px-6">
+          <div className="ribeye-companion__inner">
+            <div className="ribeye-companion__stage" role="group" aria-label="Animated RibEye T-Rex companion">
+              <TRexMascot playful paused={paused} reduced={reduced} />
+              {!reduced && <button type="button" className="ribeye-companion__pause" onClick={() => setPaused(value => !value)} aria-label={paused ? "Resume T-Rex animation" : "Pause T-Rex animation"}>
+                {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+              </button>}
+            </div>
+            <div className="ribeye-companion__copy">
+              <h2 id="ribeye-companion-title" className="text-3xl md:text-5xl font-bold mb-6">Meet your daily companion.</h2>
+              <p className="text-xl text-white/70 mb-4">This is RibEye, your T-Rex. Log carnivore meals to earn bones, then spend them on food for your companion.</p>
+              <p className="text-white/70">Your bone balance and feeding controls live right above him on Today, alongside your nutrition and daily habits.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <RibeyeScreens />
 
       {/* How It Works Section */}
       <section id="how-it-works" className="py-20 bg-white/5">
@@ -173,7 +205,7 @@ const RibEye = () => {
               </p>
             </Card>
             <Card className="border border-white/10 bg-white/5 p-6 space-y-4 hover:scale-105 transition-transform">
-              <Users className="w-12 h-12 text-white" />
+              <img src={ribeyeIcon} alt="" width={48} height={48} className="w-12 h-12 rounded-lg" loading="lazy" />
               <h3 className="text-xl font-bold">Unlock RibEye the T-Rex</h3>
               <p className="text-white/60">
                 Feed your T-Rex with good choices, unlock reactions, and keep him happy as your streak grows.

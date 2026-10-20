@@ -1,9 +1,35 @@
 {
     "nav": {
+        "hackathons": "Hackathons",
         "about": "About",
         "projects": "Projects",
         "blog": "Blog",
         "contact": "Contact"
+    },
+    "hackathons": {
+        "heading": "Hackathons",
+        "intro": "Ideas that go from code to the finals.",
+        "country": "Representing Venezuela",
+        "challenge": "{{challenge}} challenge · {{event}}",
+        "tagline": "Your financial guardian. Your rules, in every decision.",
+        "description": "An AI agent that reads invoices, cross-checks the data and decides what to authorize, stop or ask about. Every decision comes with an explanation and an audit trail. Built for the Blinka challenge at the 30X hackathon.",
+        "visit": "Meet OLI",
+        "code": "View code",
+        "team": "Built together",
+        "mascot": "OLI, our particle mascot, celebrating the team's achievement",
+        "mascotCaption": "OLI has a reason to celebrate.",
+        "scope": "Demo with fictitious companies and invoices. Authorizations are simulated; no real money is moved.",
+        "heroLink": "OLI · {{result}} for Venezuela",
+        "results": {
+            "finalist": {
+                "title": "Finalists",
+                "story": "From an idea to the finals. Proudly built in Venezuela."
+            },
+            "winner": {
+                "title": "Winners",
+                "story": "From an idea to winning the Blinka challenge. Proudly built in Venezuela."
+            }
+        }
     },
     "hero": {
         "greeting": "Hi, I'm",
@@ -25,6 +51,11 @@
             "rail": "Scene chapters",
             "open": "View {{name}}",
             "chapters": [
+                {
+                    "kicker": "Nutrition app",
+                    "title": "Ribeye",
+                    "line": "Nutrition tracking with a living T-Rex companion. Built in Flutter."
+                },
                 {
                     "kicker": "iOS app",
                     "title": "SupaFilm",

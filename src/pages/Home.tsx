@@ -1,4 +1,5 @@
 import Hero from '@/components/sections/Hero'
+import Hackathons from '@/components/sections/Hackathons'
 import Philosophy from '@/components/sections/Philosophy'
 import About from '@/components/sections/About'
 import Projects from '@/components/sections/Projects'
@@ -10,6 +11,9 @@ export default function Home() {
     return (
         <div className="landing-page">
             <Hero />
+            <SectionErrorBoundary label="Hackathons">
+                <Hackathons />
+            </SectionErrorBoundary>
             <Philosophy />
             <About />
             <Projects />

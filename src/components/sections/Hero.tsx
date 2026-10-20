@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Trophy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useLandingMotion } from '@/hooks/useLandingMotion'
 import FactoryScene from '@/components/motion/FactoryScene'
+import { oliHackathon } from '@/data/hackathons'
 
 const TITLE_MS = 3600
 
 export default function Hero() {
     const { t } = useTranslation()
-    const { paused, reduced, setPaused } = useLandingMotion()
+    const { paused, reduced } = useLandingMotion()
     const titles = [t('hero.title'), t('hero.title_alt')]
     const [titleIndex, setTitleIndex] = useState(0)
 
@@ -56,6 +57,12 @@ export default function Hero() {
                             </a>
                         </div>
                     </div>
+                    <a href="#hackathons" onClick={(event) => { event.preventDefault(); scrollTo('hackathons') }}
+                        className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-bold underline underline-offset-4">
+                        <Trophy size={18} aria-hidden="true" />
+                        {t('hackathons.heroLink', { result: t(`hackathons.results.${oliHackathon.result}.title`) })}
+                        <ArrowDown size={16} aria-hidden="true" />
+                    </a>
                     <div className="hero-foot">
                         <p>{t('hero.disciplines')}</p>
                         <button type="button" onClick={() => scrollTo('about')} className="inline-flex items-center gap-2 font-semibold">
@@ -63,7 +70,7 @@ export default function Hero() {
                         </button>
                     </div>
                 </div>
-                <FactoryScene paused={paused} reduced={reduced} onToggle={() => setPaused((value) => !value)} />
+                <FactoryScene paused={paused} reduced={reduced} />
             </div>
         </section>
     )

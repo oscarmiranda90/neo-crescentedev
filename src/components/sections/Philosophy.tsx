@@ -1,18 +1,26 @@
 import { useTranslation } from 'react-i18next'
+import { useRef } from 'react'
+import { useLandingMotion } from '@/hooks/useLandingMotion'
+import HeadlineWalker from '@/components/ribeye/HeadlineWalker'
 
 interface Pillar { title: string; text: string }
 
 /** The working philosophy, stated once and plainly; the rest of the site echoes it. */
 export default function Philosophy() {
     const { t } = useTranslation()
+    const titleRef = useRef<HTMLHeadingElement>(null)
+    const { reduced } = useLandingMotion()
+    const heading = t('philosophy.heading')
     const pillars = t('philosophy.pillars', { returnObjects: true }) as Pillar[]
 
     return (
-        <section aria-labelledby="philosophy-title" className="bg-foreground text-background border-b-2 border-border py-20 sm:py-28">
+        <section aria-labelledby="philosophy-title" className="philosophy-canvas bg-foreground text-background border-b-2 border-border pb-20 sm:pb-28">
             <div className="max-w-5xl mx-auto px-6">
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-main mb-6">{t('philosophy.kicker')}</p>
-                <h2 id="philosophy-title" className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.02] max-w-4xl text-balance">
-                    {t('philosophy.heading')}
+                <p className="sr-only">{t('philosophy.kicker')}</p>
+                <h2 ref={titleRef} id="philosophy-title" className="philosophy-title text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.02] max-w-4xl text-balance">
+                    {heading.split(' ').map((word, i) => (
+                        <span key={`${i}-${word}`}><span data-walk-word>{word}</span>{' '}</span>
+                    ))}
                 </h2>
 
                 <ol className="grid md:grid-cols-3 gap-10 md:gap-8 mt-14 sm:mt-20">
@@ -30,6 +38,8 @@ export default function Philosophy() {
                     <p className="mt-4 text-sm sm:text-base font-semibold">{t('philosophy.closing_note')}</p>
                 </div>
             </div>
+            {/* Mount after the title so its ref exists when the walker's layout effect measures it. */}
+            <HeadlineWalker titleRef={titleRef} text={heading} paused={false} reduced={reduced} />
         </section>
     )
 }

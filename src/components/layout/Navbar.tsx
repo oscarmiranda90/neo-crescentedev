@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import Star38 from '@/components/stars/s38'
 
-const SECTION_IDS = ['about', 'projects', 'blog', 'contact']
+const SECTION_IDS = ['hackathons', 'about', 'projects', 'blog', 'contact']
 
 function useActiveSection() {
     const [active, setActive] = useState<string>('')
@@ -47,6 +47,7 @@ export default function Navbar() {
     }
 
     const links = [
+        { label: t('nav.hackathons'), id: 'hackathons' },
         { label: t('nav.about'), id: 'about' },
         { label: t('nav.projects'), id: 'projects' },
         { label: t('nav.blog'), id: 'blog' },

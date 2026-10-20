@@ -25,7 +25,7 @@ const mobileUsedIn: UsedIn[] = [
 const toolGroups: { key: string; icon: LucideIcon; skills: string[]; usedIn: UsedIn[] }[] = [
     {
         key: 'web', icon: Globe,
-        skills: ['React', 'Next.js', 'TypeScript', 'Astro', 'React Native / Expo', 'Three.js', 'SEO & AEO Ready'],
+        skills: ['React', 'Next.js', 'TypeScript', 'Astro', 'Three.js', 'SEO & AEO Ready'],
         usedIn: [{ name: 'Invitta', href: 'https://invitta.app' }, { name: 'Barracuda Fencing', href: 'https://www.barracudafencing.com' }],
     },
     {

@@ -188,7 +188,7 @@
 .factory-hud__line { font-size: 0.875rem; max-width: 36ch; margin-top: 0.25rem; }
 
 .factory-scene {
-  --p: 0; --r0: 1; --r1: 0; --r2: 0; --r3: 0; --r4: 0; --scan: 0; --scan-o: 0; --kick: 0;
+  --p: 0; --r0: 1; --r1: 0; --r2: 0; --r3: 0; --r4: 0; --r5: 0; --scan: 0; --scan-o: 0; --kick: 0;
   position: relative; flex: 1; min-height: 0; container-type: size; isolation: isolate;
 }
 .factory-scene::before {
@@ -243,7 +243,7 @@
 .factory-scan { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--scan) * 100%); height: 2px; background: var(--main); opacity: var(--scan-o); box-shadow: 0 0 14px 4px var(--main); pointer-events: none; }
 .factory-scan::after { content: ''; position: absolute; left: 0; right: 0; top: 2px; height: 3.5rem; background: repeating-linear-gradient(180deg, color-mix(in oklab, var(--main) 70%, transparent) 0 1px, transparent 1px 4px), linear-gradient(180deg, color-mix(in oklab, var(--main) 45%, transparent), transparent); }
 /* Ultramare badge stamps onto the device when the Hermes agent compiles. */
-.factory-sticker { position: absolute; z-index: 4; top: -5%; right: -16%; width: 36%; height: auto; border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--border); pointer-events: none; opacity: clamp(0, calc(var(--r4) * 3 - 1.6), 1); transform: rotate(9deg) scale(calc(1.6 - var(--r4) * 0.6)); }
+.factory-sticker { position: absolute; z-index: 4; top: -5%; right: -16%; width: 36%; height: auto; border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--border); pointer-events: none; opacity: clamp(0, calc(var(--r-last) * 3 - 1.6), 1); transform: rotate(9deg) scale(calc(1.6 - var(--r-last) * 0.6)); }
 .factory-phone__hit { position: absolute; inset: 0; border-radius: inherit; }
 
 
@@ -323,3 +323,37 @@
 .landing-page span[style*='spin-slow'] { animation: none !important; }
 .landing-page ::selection { background: var(--foreground); color: var(--background); }
 .landing-page :is(a, button):focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+
+/* Ribeye's original articulated SVG, shared by the product preview and the type stage. */
+.trex-vector {
+  --trex-paper: #f2f1ec;
+  --trex-ink: #2a2a2a;
+  --trex-shade: #e3e1da;
+  --trex-mouth: #57514e;
+  --trex-tongue: #b5b1aa;
+  --trex-tooth: #ffffff;
+  width: 100%; height: 100%;
+}
+.trex-vector--on-dark {
+  --trex-paper: #ffffff;
+  --trex-ink: #202520;
+  --trex-signal: #ffffff;
+}
+.trex-vector > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ribeye-home-preview { position: absolute; inset: 0; background: #fff; }
+.ribeye-home-preview__habitat { position: absolute; left: 14%; right: 14%; top: 9.5%; height: 23.5%; background: #fff; isolation: isolate; color: #2a2a2a; }
+.ribeye-home-preview__ground { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.philosophy-canvas { position: relative; isolation: isolate; overflow: hidden; padding-top: 11rem; }
+.philosophy-title [data-walk-word] { display: inline-block; }
+.headline-rex-stage { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.headline-rex { position: absolute; top: 0; left: 0; width: clamp(120px, 14vw, 164px); aspect-ratio: 470 / 540; }
+.headline-rex__direction { width: 100%; height: 100%; }
+@media (max-width: 767px) {
+  .philosophy-canvas { padding-top: 9rem; }
+  .headline-rex { width: 120px; }
+  .factory-rail button { min-width: 2.125rem; }
+}
+@media (max-width: 380px) {
+  .factory-rail button { min-width: 1.625rem; }
+  .headline-rex { width: 108px; }
+}
