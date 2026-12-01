@@ -1,9 +1,11 @@
-import { Component, type ReactNode } from 'react'
+import { Component, lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { SectionErrorBoundary } from '@/components/ui/section-error-boundary'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Home from '@/pages/Home'
+import Components from '@/pages/Components'
+import '@/pages/components-library.css'
 import Blog from '@/pages/Blog'
 import BlogPost from '@/pages/BlogPost'
 import RibEye from '@/pages/RibEye'
@@ -21,6 +23,9 @@ import SupaFilm from '@/pages/SupaFilm'
 import SupaFilmPrivacy from '@/pages/SupaFilmPrivacy'
 import SupaFilmTerms from '@/pages/SupaFilmTerms'
 import SupaFilmSupport from '@/pages/SupaFilmSupport'
+
+const SlimeComponent = lazy(() => import('@/pages/SlimeComponent'))
+const StickerPeelComponent = lazy(() => import('@/pages/StickerPeelComponent'))
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
     state = { error: null }
@@ -45,12 +50,15 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
 export default function App() {
     return (
         <BrowserRouter>
-            <div className="min-h-screen flex flex-col">
+            <div className="site-shell min-h-screen flex flex-col">
                 <Navbar />
                 <main id="main-content" className="flex-1">
                     <ErrorBoundary>
                     <Routes>
                         <Route path="/" element={<Home />} />
+                        <Route path="/components" element={<Components />} />
+                        <Route path="/components/slime" element={<Suspense fallback={null}><SlimeComponent /></Suspense>} />
+                        <Route path="/components/sticker-peel" element={<Suspense fallback={null}><StickerPeelComponent /></Suspense>} />
                         <Route path="/blog" element={<SectionErrorBoundary label="Blog"><Blog /></SectionErrorBoundary>} />
                         <Route path="/blog/:slug" element={<SectionErrorBoundary label="Blog post"><BlogPost /></SectionErrorBoundary>} />
                         <Route path="/ribeye" element={<RibEye />} />

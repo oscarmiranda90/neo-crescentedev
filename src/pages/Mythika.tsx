@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowLeft, Star, Swords, Trophy, Users } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import mythikaIcon from "@/assets/mythika-icon.webp";
 import mythikaScr1 from "@/assets/mythika-scr1.webp";
@@ -13,22 +13,18 @@ const screenshots = [mythikaScr1, mythikaScr3, mythikaScr4, mythikaSlice2, mythi
 
 const features = [
   {
-    icon: Swords,
     title: "Puzzle Battles",
     description: "Match, strategize, and outsmart your opponents in real-time puzzle tournaments.",
   },
   {
-    icon: Trophy,
     title: "Tournament Mode",
     description: "Compete in live tournaments and climb the ranks to earn exclusive rewards.",
   },
   {
-    icon: Users,
     title: "Mythic Characters",
     description: "Unlock and upgrade legendary heroes, each with unique abilities and playstyles.",
   },
   {
-    icon: Star,
     title: "Seasonal Events",
     description: "New challenges, limited-time modes, and fresh content every season.",
   },
@@ -132,9 +128,6 @@ const Mythika = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {features.map((f) => (
               <Card key={f.title} className="border border-zinc-200 bg-white p-6 space-y-3 hover:shadow-md transition-shadow">
-                <div className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center">
-                  <f.icon className="w-5 h-5 text-zinc-700" />
-                </div>
                 <h3 className="text-lg font-semibold">{f.title}</h3>
                 <p className="text-sm text-zinc-500 leading-relaxed">{f.description}</p>
               </Card>

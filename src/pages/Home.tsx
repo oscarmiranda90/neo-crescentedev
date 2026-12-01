@@ -11,12 +11,12 @@ export default function Home() {
     return (
         <div className="landing-page">
             <Hero />
-            <SectionErrorBoundary label="Hackathons">
-                <Hackathons />
-            </SectionErrorBoundary>
             <Philosophy />
             <About />
             <Projects />
+            <SectionErrorBoundary label="Hackathons">
+                <Hackathons />
+            </SectionErrorBoundary>
             <SectionErrorBoundary label="Blog preview">
                 <BlogPreview />
             </SectionErrorBoundary>

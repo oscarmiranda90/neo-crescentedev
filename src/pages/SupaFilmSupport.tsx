@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, Bug, CreditCard, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import supafilmMark from "@/assets/supafilm-mark.webp";
@@ -28,12 +28,10 @@ const Section = ({
 );
 
 const ContactCard = ({
-  icon,
   title,
   body,
   subject,
 }: {
-  icon: React.ReactNode;
   title: string;
   body: string;
   subject: string;
@@ -43,12 +41,6 @@ const ContactCard = ({
     className="flex items-center gap-4 rounded-[18px] p-4 transition-opacity hover:opacity-75"
     style={{ border: `1px solid ${STONE}`, background: CANVAS }}
   >
-    <span
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-      style={{ background: "rgba(174,74,62,.12)", color: RUST }}
-    >
-      {icon}
-    </span>
     <span className="min-w-0">
       <span className="block font-extrabold" style={{ color: GRAPHITE }}>
         {title}
@@ -119,25 +111,21 @@ const SupaFilmSupport = () => {
       <main className="container mx-auto flex max-w-4xl flex-col gap-12 px-6 py-14 md:py-20">
         <div className="grid gap-3 md:grid-cols-2">
           <ContactCard
-            icon={<Mail className="h-[18px] w-[18px]" />}
             title="General support"
             body={SUPPORT_EMAIL}
             subject="SupaFilm support"
           />
           <ContactCard
-            icon={<Bug className="h-[18px] w-[18px]" />}
             title="Report a problem"
             body="Include your device, iOS version and what you were doing."
             subject="SupaFilm bug report"
           />
           <ContactCard
-            icon={<CreditCard className="h-[18px] w-[18px]" />}
             title="Subscription help"
             body="Purchases, restoration, access or an unexpected charge."
             subject="SupaFilm subscription help"
           />
           <ContactCard
-            icon={<ShieldCheck className="h-[18px] w-[18px]" />}
             title="Privacy or security"
             body="Data requests and responsible security reports."
             subject="SupaFilm privacy or security"

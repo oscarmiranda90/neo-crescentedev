@@ -38,7 +38,7 @@ export default function Projects() {
                 ) : (
                     <div className="flex flex-col gap-10">
                         {/* Featured row — larger cards */}
-                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-fr gap-6">
                             {featured.map((project, i) => (
                                 <div
                                     key={project.id}
@@ -67,7 +67,7 @@ export default function Projects() {
                                         {t('projects.more_work') || 'More Work'}
                                     </p>
                                 </div>
-                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 -mt-4">
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 sm:auto-rows-fr gap-6 -mt-4">
                                     {rest.map((project, i) => (
                                         <div
                                             key={project.id}

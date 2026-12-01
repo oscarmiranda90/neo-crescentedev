@@ -5,6 +5,16 @@ import path from 'path'
 
 export default defineConfig({
     plugins: [
+        {
+            name: 'components-gallery-route',
+            configureServer(server) {
+                server.middlewares.use((request, _response, next) => {
+                    // Vite otherwise resolves /components to the root components.json file.
+                    if (request.url?.split('?')[0] === '/components') request.url = '/index.html'
+                    next()
+                })
+            },
+        },
         tailwindcss(),
         react(),
     ],

@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Globe, PenTool, Server, Smartphone, Workflow, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import oscarPortrait from '@/assets/oscar-portrait.webp'
 
 interface UsedIn { name: string; to?: string; href?: string }
@@ -22,29 +22,29 @@ const mobileUsedIn: UsedIn[] = [
 ]
 
 /** Each group points at shipped work that actually uses it (projects.ts + CV). */
-const toolGroups: { key: string; icon: LucideIcon; skills: string[]; usedIn: UsedIn[] }[] = [
+const toolGroups: { key: string; skills: string[]; usedIn: UsedIn[] }[] = [
     {
-        key: 'web', icon: Globe,
+        key: 'web',
         skills: ['React', 'Next.js', 'TypeScript', 'Astro', 'Three.js', 'SEO & AEO Ready'],
         usedIn: [{ name: 'Invitta', href: 'https://invitta.app' }, { name: 'Barracuda Fencing', href: 'https://www.barracudafencing.com' }],
     },
     {
-        key: 'backend', icon: Server,
+        key: 'backend',
         skills: ['Node.js', 'Python', 'SQL', 'PostgreSQL', 'Supabase', 'Firebase', 'Cloudflare Workers', 'Durable Objects', 'R2', 'WebSockets', 'REST APIs'],
         usedIn: [{ name: 'Mythika', to: '/mythika' }, { name: 'RepSet', to: '/repset' }, { name: 'Invitta', href: 'https://invitta.app' }],
     },
     {
-        key: 'ai', icon: Bot,
+        key: 'ai',
         skills: ['OpenAI', 'Claude', 'Gemini', 'Hermes', 'MCP', 'Agent Harnesses', 'Multi-agent Systems', 'Tool Calling'],
         usedIn: [{ name: 'SupaFilm', to: '/supafilm' }, { name: 'RepSet', to: '/repset' }, { name: 'AI Content Factory', href: 'https://www.tiktok.com/@ultramare.dev' }],
     },
     {
-        key: 'automation', icon: Workflow,
+        key: 'automation',
         skills: ['GoHighLevel', 'Meta Ads', 'WhatsApp Bot', 'Workflows'],
         usedIn: [{ name: 'Barracuda Fencing', href: 'https://www.barracudafencing.com' }],
     },
     {
-        key: 'design', icon: PenTool,
+        key: 'design',
         skills: ['Product Engineering', 'UX/UI', 'Figma', 'Design Systems', 'Branding', 'Packaging', 'Rive', 'Lottie', 'ElevenLabs', 'Hyperframes'],
         usedIn: [{ name: 'SupaFilm', to: '/supafilm' }, { name: 'Mythika', to: '/mythika' }, { name: 'RepSet', to: '/repset' }, { name: 'AI Content Factory', href: 'https://www.tiktok.com/@ultramare.dev' }],
     },
@@ -114,15 +114,12 @@ export default function About() {
 
                     <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                         <li className="sm:col-span-2 lg:row-span-2 flex flex-col border-2 border-border rounded-base bg-main text-main-foreground p-6 sm:p-8 shadow-[6px_6px_0px_0px_var(--border)]">
-                            <div className="flex items-center justify-between gap-4 mb-6">
-                                <span className="grid place-items-center w-14 h-14 bg-secondary-background text-foreground border-2 border-border rounded-base">
-                                    <Smartphone size={26} aria-hidden="true" />
-                                </span>
+                            <div className="flex items-start justify-between gap-4">
+                                <h4 className="text-4xl sm:text-5xl font-extrabold tracking-tight">{t('about.toolkit.groups.mobile.title')}</h4>
                                 <span className="font-mono text-xs font-bold" aria-hidden="true">
                                     01
                                 </span>
                             </div>
-                            <h4 className="text-4xl sm:text-5xl font-extrabold tracking-tight">{t('about.toolkit.groups.mobile.title')}</h4>
                             <p className="text-base sm:text-lg leading-relaxed mt-3 mb-8 max-w-xl">{t('about.toolkit.groups.mobile.line')}</p>
                             <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-6 mb-8">
                                 {mobileSections.map((section) => (
@@ -147,15 +144,12 @@ export default function About() {
                                 {mobileUsedIn.map((item) => <UsedInLink key={item.name} item={item} />)}
                             </p>
                         </li>
-                        {toolGroups.map(({ key, icon: Icon, skills, usedIn }, i) => (
+                        {toolGroups.map(({ key, skills, usedIn }, i) => (
                             <li key={key} className="flex flex-col border-2 border-border rounded-base bg-background p-6 shadow-[4px_4px_0px_0px_var(--border)]">
-                                <div className="flex items-center justify-between mb-5">
-                                    <span className="grid place-items-center w-11 h-11 bg-main text-main-foreground border-2 border-border rounded-base">
-                                        <Icon size={20} aria-hidden="true" />
-                                    </span>
+                                <div className="flex items-start justify-between gap-4">
+                                    <h4 className="text-xl font-bold">{t(`about.toolkit.groups.${key}.title`)}</h4>
                                     <span className="font-mono text-xs font-bold" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
                                 </div>
-                                <h4 className="text-xl font-bold">{t(`about.toolkit.groups.${key}.title`)}</h4>
                                 <p className="text-sm leading-relaxed mt-2 mb-5">{t(`about.toolkit.groups.${key}.line`)}</p>
                                 <div className="flex flex-wrap gap-2 mb-6">
                                     {skills.map((skill) => <Badge key={skill} variant="secondary">{skill}</Badge>)}

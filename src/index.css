@@ -59,6 +59,7 @@
   --spacing-reverseBoxShadowY: --2px;
   --radius-base: 15px;
   --shadow-shadow: var(--shadow);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-weight-base: 500;
   --font-weight-heading: 800;
 
@@ -113,7 +114,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading;
+    @apply font-display font-heading;
   }
 }
 

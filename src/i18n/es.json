@@ -1,10 +1,88 @@
 {
     "nav": {
+        "components": "Componentes",
         "hackathons": "Hackatones",
         "about": "Sobre mí",
         "projects": "Proyectos",
         "blog": "Blog",
         "contact": "Contacto"
+    },
+    "components": {
+        "search": "Buscar componentes",
+        "clearSearch": "Limpiar búsqueda",
+        "filterBy": "Filtrar por categoría",
+        "categories": { "all": "Todos los componentes", "shaders": "Shaders", "interactions": "Interacciones" },
+        "resultCount_one": "{{count}} componente",
+        "resultCount_other": "{{count}} componentes",
+        "noResults": "No encontramos componentes con esa búsqueda.",
+        "intro": "Componentes gratuitos para tus páginas web. Prueba las demos y descarga el código para usarlo en tu proyecto.",
+        "coverAlt": "Slime lima y uva con burbujas de aire sobre papel marfil",
+        "cardDescription": "Estira, lanza y mezcla slime brillante sobre una superficie renderizada con un shader.",
+        "description": "El slime elástico y brillante de Vivi. Estira una porción, lanza otro color y mira cómo se mezclan los bordes.",
+        "views": "Vistas del componente",
+        "preview": "Demo",
+        "code": "Código",
+        "prompt": "Prompt",
+        "copyPrompt": "Copiar prompt",
+        "copyCode": "Copiar código",
+        "copiedCode": "Código del componente copiado.",
+        "copiedPrompt": "Prompt copiado.",
+        "copyFailed": "No pude acceder al portapapeles. Selecciona y copia el texto de abajo.",
+        "canvasLabel": "Lienzo de slime. Arrastra una porción, pulsa Enter para añadir o una flecha para estirar.",
+        "add": "Añadir slime",
+        "stretch": "Estirar",
+        "reset": "Reiniciar demo",
+        "color": "Color del slime",
+        "size": "Tamaño de la porción",
+        "paper": "Papel",
+        "motion": "Animar lanzamientos",
+        "colors": {
+            "lime": "Lima",
+            "grape": "Uva",
+            "rose": "Rosa",
+            "blue": "Azul"
+        },
+        "papers": {
+            "cream": "Marfil",
+            "mint": "Menta",
+            "lilac": "Lila"
+        },
+        "status": {
+            "loading": "Cargando el shader…",
+            "ready": "Arrastra una porción para estirarla. El color y el tamaño se aplican a la siguiente.",
+            "error": "Este navegador no pudo iniciar la demo WebGL. El código fuente está en Código."
+        },
+        "integration": "Úsalo en tu proyecto",
+        "wasmNote": "Este ejemplo usa Vite. Con otro empaquetador, pasa la URL pública del archivo WASM de CanvasKit correspondiente.",
+        "fullSource": "Ver código fuente completo",
+        "promptDescription": "El prompt incluye tus ajustes, un ejemplo de integración y el código del componente.",
+        "promptIntro": "Integra este SlimeCanvas de React con TypeScript en mi proyecto. Conserva el shader de CanvasKit, la interacción con puntero y teclado, y la preferencia de movimiento reducido. Usa los ajustes elegidos a continuación.",
+        "promptSetup": "Coloca SlimeCanvas.tsx en mi carpeta de componentes. Adapta el ejemplo a mi empaquetador y diseño. Usa el archivo WASM de la misma versión que la dependencia CanvasKit. Expón controles para añadir, estirar y reiniciar el slime."
+    },
+    "stickerPeel": {
+        "description": "Despega, arrastra y vuelve a pegar un sticker troquelado. Prueba el vinilo mate o el acabado Holo, que cambia de color con la luz y el doblez.",
+        "cardDescription": "Un sticker troquelado que se dobla al levantarlo y vuelve a quedar plano al soltarlo.",
+        "coverAlt": "Un sticker troquelado de polilla verde menta sobre papel punteado",
+        "artwork": "Ilustración",
+        "finish": "Acabado",
+        "art": {
+            "moth": "Polilla luna",
+            "saturn": "Saturno",
+            "koi": "Pez koi",
+            "mushroom": "Hongo rojo"
+        },
+        "finishes": {
+            "vinyl": "Vinilo",
+            "holo": "Holo"
+        },
+        "stickerLabel": "Sticker de {{artwork}}. Usa las flechas para moverlo o pulsa Enter para levantar una esquina.",
+        "status": {
+            "loading": "Cargando sticker…",
+            "ready": "Tira de un borde para despegar el sticker. Luego arrástralo y suéltalo donde quieras pegarlo.",
+            "error": "No se pudo cargar el sticker interactivo."
+        },
+        "codeNote": "Usa una imagen transparente y dale altura al contenedor. Funciona con React y Canvas del navegador.",
+        "promptIntro": "Integra este componente StickerPeel en React con TypeScript. Usa la ilustración y el acabado del ejemplo. Conserva la captura del puntero, el resorte al soltar, los controles de teclado y el movimiento reducido. Permite sustituir la ilustración por cualquier imagen transparente."
     },
     "hackathons": {
         "heading": "Hackatones",

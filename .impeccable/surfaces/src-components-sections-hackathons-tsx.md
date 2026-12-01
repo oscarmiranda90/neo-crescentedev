@@ -14,7 +14,7 @@ Mode: Experience. Local extension of the existing home page; retain its mint/bla
 THESIS: Give OLI's finalist achievement the prominence of a featured portfolio work, with the original mascot as the artifact visitors remember.
 OWN-WORLD: Existing mint and ink palette, large sans typography, 2px borders and the existing button system. A single dark feature contrasts with the mint page.
 STORY: Visitors see FINALISTAS for Venezuela in the Blinka challenge at30X, understand OLI's financial-agent purpose and open the project or code. Credit Oscar and Whady.
-FIRST VIEWPORT: Directly after the hero, Hackatones anchors a large accomplishment headline, Venezuela and event information. Product copy and original animated OLI share the body, with links and team credits below.
+PLACEMENT: After Projects and immediately before Blog (updated at Oscar's request, 2026-10-23). Hackatones anchors a large accomplishment headline, Venezuela and event information. Product copy and original animated OLI share the body, with links and team credits below. Desktop and mobile navigation follow this page order.
 FORM: Local extension, code-led; no seed applicable. The original OLI particle renderer celebrates and can be paused; reduced motion is respected.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

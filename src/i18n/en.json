@@ -1,10 +1,88 @@
 {
     "nav": {
+        "components": "Components",
         "hackathons": "Hackathons",
         "about": "About",
         "projects": "Projects",
         "blog": "Blog",
         "contact": "Contact"
+    },
+    "components": {
+        "search": "Search components",
+        "clearSearch": "Clear search",
+        "filterBy": "Filter by category",
+        "categories": { "all": "All components", "shaders": "Shaders", "interactions": "Interactions" },
+        "resultCount_one": "{{count}} component",
+        "resultCount_other": "{{count}} components",
+        "noResults": "No components match your search.",
+        "intro": "Free components for your website. Try the live demos and download the source for your project.",
+        "coverAlt": "Lime and grape slime with air bubbles on cream paper",
+        "cardDescription": "Stretch, toss and mix glossy slime on a shader-rendered surface.",
+        "description": "A stretchable, glossy material from Vivi. Pull a blob, toss in a new color and watch the edges blend.",
+        "views": "Component views",
+        "preview": "Preview",
+        "code": "Code",
+        "prompt": "Prompt",
+        "copyPrompt": "Copy prompt",
+        "copyCode": "Copy code",
+        "copiedCode": "Component code copied.",
+        "copiedPrompt": "Prompt copied.",
+        "copyFailed": "Clipboard unavailable. Select and copy the text below.",
+        "canvasLabel": "Slime canvas. Drag a blob, press Enter to add slime, or use an arrow key to stretch.",
+        "add": "Add slime",
+        "stretch": "Stretch",
+        "reset": "Reset demo",
+        "color": "Slime color",
+        "size": "Portion size",
+        "paper": "Paper",
+        "motion": "Animate throws",
+        "colors": {
+            "lime": "Lime",
+            "grape": "Grape",
+            "rose": "Pink",
+            "blue": "Blue"
+        },
+        "papers": {
+            "cream": "Cream",
+            "mint": "Mint",
+            "lilac": "Lilac"
+        },
+        "status": {
+            "loading": "Loading the shader…",
+            "ready": "Drag a blob to stretch it. Color and size apply to the next portion.",
+            "error": "This browser could not start the WebGL demo. The source is available in Code."
+        },
+        "integration": "Use in your project",
+        "wasmNote": "This example uses Vite. With another bundler, pass a public URL for the matching CanvasKit WASM file.",
+        "fullSource": "View full component source",
+        "promptDescription": "The prompt includes your settings, an integration example and the full component source.",
+        "promptIntro": "Integrate this TypeScript React SlimeCanvas into my project. Keep its CanvasKit shader, pointer and keyboard interactions, and reduced-motion support. Use the selected settings below.",
+        "promptSetup": "Place SlimeCanvas.tsx in my component folder. Adapt the example to my bundler and layout. Match the WASM binary to the CanvasKit dependency version. Expose clear controls to add, stretch and reset the slime."
+    },
+    "stickerPeel": {
+        "description": "Peel, drag and reapply a die-cut sticker. Try matte vinyl or a holographic finish that reflects light as it bends.",
+        "cardDescription": "A die-cut sticker that curls as you lift it and springs flat when you let go.",
+        "coverAlt": "A die-cut mint moth sticker on dotted paper",
+        "artwork": "Artwork",
+        "finish": "Finish",
+        "art": {
+            "moth": "Luna moth",
+            "saturn": "Saturn",
+            "koi": "Koi",
+            "mushroom": "Fly agaric"
+        },
+        "finishes": {
+            "vinyl": "Vinyl",
+            "holo": "Holo"
+        },
+        "stickerLabel": "{{artwork}} sticker. Use the arrow keys to move or press Enter to lift a corner.",
+        "status": {
+            "loading": "Loading sticker…",
+            "ready": "Pull an edge to peel the sticker, then drag and release to stick it down.",
+            "error": "The interactive sticker could not load."
+        },
+        "codeNote": "Use a transparent image and give the parent a height. Works with React and the browser Canvas API.",
+        "promptIntro": "Integrate this React TypeScript StickerPeel component. Use the chosen artwork and finish from the example. Preserve pointer capture, the spring release, keyboard controls and reduced-motion behavior. Keep the artwork replaceable with any transparent image."
     },
     "hackathons": {
         "heading": "Hackathons",

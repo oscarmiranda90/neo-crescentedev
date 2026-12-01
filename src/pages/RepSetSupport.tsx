@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Mail, Github, Bug, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Github, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import repsetMark from "@/assets/repset-mark.webp";
 
@@ -37,13 +37,11 @@ const Section = ({
 );
 
 const ContactRow = ({
-  icon,
   label,
   detail,
   href,
   action,
 }: {
-  icon: React.ReactNode;
   label: string;
   detail: string;
   href: string;
@@ -54,12 +52,6 @@ const ContactRow = ({
     className="flex items-center gap-4 rounded-[18px] p-4 transition-colors hover:bg-[#22261e]"
     style={{ border: `1px solid ${LINE}`, background: "#1c1f1a" }}
   >
-    <span
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-      style={{ background: "rgba(215,255,79,.14)", color: LIME }}
-    >
-      {icon}
-    </span>
     <span className="flex min-w-0 flex-col">
       <span className="font-bold" style={{ color: INK }}>
         {label}
@@ -136,14 +128,12 @@ const RepSetSupport = () => {
 
         <div className="mb-12 flex flex-col gap-3">
           <ContactRow
-            icon={<Mail className="h-[18px] w-[18px]" />}
             label="Email"
             detail={SUPPORT_EMAIL}
             href={`mailto:${SUPPORT_EMAIL}?subject=RepSet%20support`}
             action="Write"
           />
           <ContactRow
-            icon={<Bug className="h-[18px] w-[18px]" />}
             label="Report a bug"
             detail="Open an issue on the public repository"
             href="https://github.com/oscarcrescente/open-repset/issues"
