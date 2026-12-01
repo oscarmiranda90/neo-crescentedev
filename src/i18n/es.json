@@ -11,7 +11,7 @@
         "search": "Buscar componentes",
         "clearSearch": "Limpiar búsqueda",
         "filterBy": "Filtrar por categoría",
-        "categories": { "all": "Todos los componentes", "shaders": "Shaders", "interactions": "Interacciones" },
+        "categories": { "textures": "Texturas", "all": "Todos los componentes", "shaders": "Shaders", "interactions": "Interacciones" },
         "resultCount_one": "{{count}} componente",
         "resultCount_other": "{{count}} componentes",
         "noResults": "No encontramos componentes con esa búsqueda.",
@@ -58,6 +58,20 @@
         "promptDescription": "El prompt incluye tus ajustes, un ejemplo de integración y el código del componente.",
         "promptIntro": "Integra este SlimeCanvas de React con TypeScript en mi proyecto. Conserva el shader de CanvasKit, la interacción con puntero y teclado, y la preferencia de movimiento reducido. Usa los ajustes elegidos a continuación.",
         "promptSetup": "Coloca SlimeCanvas.tsx en mi carpeta de componentes. Adapta el ejemplo a mi empaquetador y diseño. Usa el archivo WASM de la misma versión que la dependencia CanvasKit. Expón controles para añadir, estirar y reiniciar el slime."
+    },
+    "midnight": {
+        "box": "Mueve el puntero para inclinar la caja de MIDNIGHT ’88. Prueba tu propia portada y lomo.",
+        "paper": "Dale a tu imagen el grano de las ilustraciones de MIDNIGHT ’88. Ajusta la intensidad para ver cómo cambia el papel.",
+        "boxAlt": "Caja de MIDNIGHT ’88 con portada y lomo ilustrados",
+        "paperAlt": "Paisaje costero de Shōnan con textura de papel",
+        "cover": "Portada",
+        "spine": "Lomo",
+        "image": "Imagen",
+        "intensity": "Intensidad",
+        "invalid": "Elige una imagen que tu navegador pueda abrir.",
+        "alt": "Imagen del proyecto",
+        "integrate": "Integra este componente en mi proyecto de React con TypeScript usando mis imágenes.",
+        "setup": "Guarda {{file}} junto al ejemplo y sustituye las rutas por tus propias imágenes."
     },
     "stickerPeel": {
         "description": "Despega, arrastra y vuelve a pegar un sticker troquelado. Prueba el vinilo mate o el acabado Holo, que cambia de color con la luz y el doblez.",

@@ -11,7 +11,7 @@
         "search": "Search components",
         "clearSearch": "Clear search",
         "filterBy": "Filter by category",
-        "categories": { "all": "All components", "shaders": "Shaders", "interactions": "Interactions" },
+        "categories": { "textures": "Textures", "all": "All components", "shaders": "Shaders", "interactions": "Interactions" },
         "resultCount_one": "{{count}} component",
         "resultCount_other": "{{count}} components",
         "noResults": "No components match your search.",
@@ -58,6 +58,20 @@
         "promptDescription": "The prompt includes your settings, an integration example and the full component source.",
         "promptIntro": "Integrate this TypeScript React SlimeCanvas into my project. Keep its CanvasKit shader, pointer and keyboard interactions, and reduced-motion support. Use the selected settings below.",
         "promptSetup": "Place SlimeCanvas.tsx in my component folder. Adapt the example to my bundler and layout. Match the WASM binary to the CanvasKit dependency version. Expose clear controls to add, stretch and reset the slime."
+    },
+    "midnight": {
+        "box": "Move the pointer to tilt the MIDNIGHT ’88 box. Try your own cover and spine.",
+        "paper": "Give your image the paper grain of the MIDNIGHT ’88 illustrations. Adjust the intensity to see the finish change.",
+        "boxAlt": "Illustrated MIDNIGHT ’88 box cover and spine",
+        "paperAlt": "Shōnan coastal landscape with a paper grain finish",
+        "cover": "Front cover",
+        "spine": "Spine",
+        "image": "Image",
+        "intensity": "Intensity",
+        "invalid": "Choose an image your browser can open.",
+        "alt": "Project artwork",
+        "integrate": "Integrate this component into my React TypeScript project using my images.",
+        "setup": "Save {{file}} beside the example and replace the image paths with your own."
     },
     "stickerPeel": {
         "description": "Peel, drag and reapply a die-cut sticker. Try matte vinyl or a holographic finish that reflects light as it bends.",

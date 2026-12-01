@@ -7,7 +7,7 @@ import stickerClip from '@/assets/sticker-peel-tile.mp4'
 type ComponentEntry = {
   slug: string
   title: string
-  category: 'shaders' | 'interactions'
+  category: 'shaders' | 'interactions' | 'textures'
   license: string
   image: string
   clip?: string
@@ -35,5 +35,23 @@ export const componentCatalog: readonly ComponentEntry[] = [
     clip: stickerClip,
     imageAltKey: 'stickerPeel.coverAlt',
     descriptionKey: 'stickerPeel.cardDescription',
+  },
+  {
+    slug: 'product-box',
+    title: 'Product Box 3D',
+    category: 'interactions',
+    license: 'MIT',
+    image: '/midnight/product-box-tile.webp',
+    imageAltKey: 'midnight.boxAlt',
+    descriptionKey: 'midnight.box',
+  },
+  {
+    slug: 'paper-print',
+    title: 'Paper Print',
+    category: 'textures',
+    license: 'MIT',
+    image: '/midnight/paper-print-tile.webp',
+    imageAltKey: 'midnight.paperAlt',
+    descriptionKey: 'midnight.paper',
   },
 ]

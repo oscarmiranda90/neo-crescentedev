@@ -24,6 +24,7 @@ import SupaFilmPrivacy from '@/pages/SupaFilmPrivacy'
 import SupaFilmTerms from '@/pages/SupaFilmTerms'
 import SupaFilmSupport from '@/pages/SupaFilmSupport'
 
+const MidnightComponent = lazy(() => import('@/pages/MidnightComponent'))
 const SlimeComponent = lazy(() => import('@/pages/SlimeComponent'))
 const StickerPeelComponent = lazy(() => import('@/pages/StickerPeelComponent'))
 
@@ -57,6 +58,8 @@ export default function App() {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/components" element={<Components />} />
+                        <Route path="/components/paper-print" element={<Suspense fallback={null}><MidnightComponent key="paper" kind="paper" /></Suspense>} />
+                        <Route path="/components/product-box" element={<Suspense fallback={null}><MidnightComponent key="box" kind="box" /></Suspense>} />
                         <Route path="/components/slime" element={<Suspense fallback={null}><SlimeComponent /></Suspense>} />
                         <Route path="/components/sticker-peel" element={<Suspense fallback={null}><StickerPeelComponent /></Suspense>} />
                         <Route path="/blog" element={<SectionErrorBoundary label="Blog"><Blog /></SectionErrorBoundary>} />
