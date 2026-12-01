@@ -1,4 +1,4 @@
-import { ArrowUpRight, Layers, LayoutGrid, MousePointer2, Search, Waves, X } from 'lucide-react'
+import { ArrowUpRight, LayoutGrid, MousePointer2, Search, Waves, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import GalleryCard from '@/components/library/GalleryCard'
@@ -6,7 +6,6 @@ import { componentCatalog } from '@/data/componentCatalog'
 
 const categories = [
   { id: 'all', icon: LayoutGrid },
-  { id: 'textures', icon: Layers },
   { id: 'shaders', icon: Waves },
   { id: 'interactions', icon: MousePointer2 },
 ] as const

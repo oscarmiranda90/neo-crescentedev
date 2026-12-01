@@ -2,9 +2,7 @@ import { ArrowLeft, Clipboard, Code2, Download } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import PaperPrint from '@/components/library/PaperPrint'
-import paperSource from '@/components/library/PaperPrint.tsx?raw'
-import boxSource from '@/components/library/ProductBox.tsx?raw'
+import source from '@/components/library/ProductBox.tsx?raw'
 
 const ProductBox = lazy(() => import('@/components/library/ProductBox'))
 type Panel = 'preview' | 'code' | 'prompt'
@@ -39,16 +37,12 @@ function ImagePicker({ label, onChange }: { label: string; onChange: (src: strin
   )
 }
 
-export default function MidnightComponent({ kind }: { kind: 'box' | 'paper' }) {
+export default function MidnightComponent() {
   const { t } = useTranslation()
-  const box = kind === 'box'
-  const name = box ? 'ProductBox' : 'PaperPrint'
-  const title = box ? 'Product Box 3D' : 'Paper Print'
-  const source = box ? boxSource : paperSource
-  const initial = box ? '/midnight/box-front.webp' : '/midnight/coast.webp'
-  const [image, setImage] = useState(initial)
+  const name = 'ProductBox'
+  const title = 'Product Box 3D'
+  const [image, setImage] = useState('/midnight/box-front.webp')
   const [spine, setSpine] = useState('/midnight/box-spine.webp')
-  const [intensity, setIntensity] = useState(83)
   const [panel, setPanel] = useState<Panel>('preview')
   const [notice, setNotice] = useState('')
   useEffect(() => () => { if (image.startsWith('blob:')) URL.revokeObjectURL(image) }, [image])
@@ -59,13 +53,12 @@ export default function MidnightComponent({ kind }: { kind: 'box' | 'paper' }) {
     window.scrollTo(0, 0)
     return () => { document.title = previous }
   }, [title])
-  const props = box ? 'cover="/cover.webp" spine="/spine.webp"' : `src="/image.webp" intensity={${intensity / 100}}`
   const usage = `import ${name} from './${name}'
 
 export default function Example() {
-  return <${name} ${props} alt="${t('midnight.alt')}" />
+  return <${name} cover="/cover.webp" spine="/spine.webp" alt="${t('midnight.alt')}" />
 }`
-  const setup = box ? 'npm install three@^0.187.0\nnpm install -D @types/three@^0.187.0' : ''
+  const setup = 'npm install three@^0.187.0\nnpm install -D @types/three@^0.187.0'
   const prompt = [t('midnight.integrate'), setup, usage, source].filter(Boolean).join('\n\n')
   const copy = async (kind: 'code' | 'prompt') => {
     setNotice('')
@@ -94,7 +87,7 @@ export default function Example() {
       </Link>
       <header className="library-detail-heading mb-7 mt-3 max-w-2xl">
         <h1>{title}</h1>
-        <p className="mt-3 max-w-xl leading-relaxed text-[var(--library-muted)]">{t(`midnight.${kind}`)}</p>
+        <p className="mt-3 max-w-xl leading-relaxed text-[var(--library-muted)]">{t('midnight.box')}</p>
       </header>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="library-tabs" role="group" aria-label={t('components.views')}>
@@ -112,20 +105,13 @@ export default function Example() {
       {panel === 'preview' && (
         <div className="grid overflow-hidden rounded-base border border-border bg-secondary-background min-[850px]:grid-cols-[minmax(0,1fr)_16rem]">
           <div className="grid min-w-0 place-items-center bg-[#202933]">
-            {box ? (
-              <Suspense fallback={<img src={image} alt={t('midnight.cover')} />}>
-                <ProductBox cover={image} spine={spine} alt={t('midnight.cover')} />
-              </Suspense>
-            ) : <PaperPrint src={image} alt={t('midnight.image')} intensity={intensity / 100} />}
+            <Suspense fallback={<img src={image} alt={t('midnight.cover')} />}>
+              <ProductBox cover={image} spine={spine} alt={t('midnight.cover')} />
+            </Suspense>
           </div>
           <div className="grid content-start gap-6 p-5">
-            <ImagePicker label={t(box ? 'midnight.cover' : 'midnight.image')} onChange={setImage} />
-            {box ? <ImagePicker label={t('midnight.spine')} onChange={setSpine} /> : (
-              <label className="grid gap-2 text-sm font-semibold">
-                {t('midnight.intensity')} · {intensity}%
-                <input type="range" min="0" max="100" value={intensity} onChange={e => setIntensity(Number(e.target.value))} />
-              </label>
-            )}
+            <ImagePicker label={t('midnight.cover')} onChange={setImage} />
+            <ImagePicker label={t('midnight.spine')} onChange={setSpine} />
           </div>
         </div>
       )}
@@ -133,7 +119,7 @@ export default function Example() {
         <section className="grid gap-4 rounded-base border border-border p-5">
           <h2 className="text-xl">{t('components.integration')}</h2>
           <p>{t('midnight.setup', { file: name + '.tsx' })}</p>
-          {setup && <pre className="overflow-auto text-sm">{setup}</pre>}
+          <pre className="overflow-auto text-sm">{setup}</pre>
           <pre className="overflow-auto text-sm">{usage}</pre>
           <button className="library-button justify-self-start" onClick={download}><Download size={16} />{name}.tsx</button>
           <p className="text-sm">MIT · Oscar Crescente</p>
