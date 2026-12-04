@@ -107,7 +107,6 @@
         "mascot": "OLI, our particle mascot, celebrating the team's achievement",
         "mascotCaption": "OLI has a reason to celebrate.",
         "scope": "Demo with fictitious companies and invoices. Authorizations are simulated; no real money is moved.",
-        "heroLink": "OLI · {{result}} for Venezuela",
         "results": {
             "finalist": {
                 "title": "Finalists",

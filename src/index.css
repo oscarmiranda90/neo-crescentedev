@@ -166,8 +166,8 @@
   border-bottom: 2px solid var(--border);
 }
 .landing-hero__grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2.5rem; }
-.landing-hero__copy { position: relative; height: var(--stage-h); min-height: 520px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
-.landing-hero__copy-body { padding-block: 2rem 4.5rem; }
+.landing-hero__copy { position: relative; min-height: max(520px, var(--stage-h)); padding-block: 2rem 1.5rem; display: flex; flex-direction: column; z-index: 2; }
+.landing-hero__copy-body { margin-top: auto; }
 .hero-title { font-size: clamp(3rem, 5.6vw, 5.25rem); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; animation: title-compose 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 .hero-rotator { display: grid; }
 .hero-rotator > span { grid-area: 1 / 1; transition: clip-path 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
@@ -177,7 +177,7 @@
 .hero-byline { margin-block: 1.75rem 1rem; }
 .hero-name { background: var(--main); color: var(--main-foreground); padding-inline: 0.2rem; box-decoration-break: clone; }
 .hero-actions { margin-top: 2rem; }
-.hero-foot { position: absolute; inset: auto 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent); font-size: 0.8125rem; }
+.hero-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid color-mix(in oklab, var(--foreground) 20%, transparent); font-size: 0.8125rem; }
 
 .factory { min-width: 0; }
 .factory-stage { position: relative; height: var(--stage-h); min-height: 520px; display: flex; flex-direction: column; padding-block: 1.25rem 1rem; }
@@ -272,10 +272,9 @@
 
 @media (max-width: 1023px) {
   .landing-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .landing-hero__copy { height: auto; min-height: 0; padding-block: 3rem 1.5rem; }
-  .landing-hero__copy-body { padding-block: 0; }
+  .landing-hero__copy { min-height: 0; padding-block: 3rem 1.5rem; }
   .hero-title { font-size: clamp(3rem, 9vw, 4.75rem); }
-  .hero-foot { position: static; margin-top: 2.5rem; }
+  .hero-foot { margin-top: 2.5rem; }
   .factory-stage { min-height: 480px; padding-block: 1rem 0.75rem; }
   .factory-hud { min-height: 5.5rem; }
 }
